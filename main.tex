@@ -1,0 +1,688 @@
+\documentclass[11pt]{article}
+\usepackage{cmap}\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\D}{\Delta_4(C_n^2)}
+\title{Shellability of the $4$-cut complex of squared cycle graphs}
+\author{Lijie Yang\\Shenzhen University, Shenzhen, China\\\texttt{ylj.kahn@gmail.com}}
+\date{}
+\begin{document}\maketitle
+\begin{abstract}
+For every $n\ge 10$ we prove that the $4$-cut complex $\D$ of the squared
+cycle graph $C_n^2$ is shellable.  This is the case $k=4$ of Conjecture 7.25
+of Bayer, Denker, Jeli\'c Milutinovi\'c, Rowlands, Sundaram and Xue, who
+conjectured shellability of $\Delta_k(C_n^2)$ for all $k\ge3$ and $n\ge k+6$;
+the case $k=3$ was proved by Chauhan, Shukla and Vinayak.  We give an
+explicit shelling order for $n\ge11$: facets are grouped by the first element of their
+complement in a fixed vertex order, eight exceptional types are delayed, and
+the shelling criterion is reduced to three finite offset checks, which are
+verified by exact symbolic enumeration for $n\ge41$ and by direct verification
+for $11\le n\le40$.  The remaining case $n=10$, where this order does not
+work, is settled by the explicit shelling listed in Appendix~A.  The finite
+enumeration tables and the exact verification scripts are supplied as
+supplementary material.  Consequently
+$\D$ is homotopy equivalent to a wedge of $(n-5)$-spheres.  We make no claim
+for $k\ge5$.
+\end{abstract}
+\noindent\textbf{Keywords:} cut complex; squared cycle graph; shellability;
+simplicial complex; algebraic combinatorics
+
+\section{Introduction}
+\subsection{Background}
+For a graph $G$ on vertex set $V$, $|V|=n$, and a positive integer $k$, the
+$k$-cut complex $\Delta_k(G)$ is the simplicial complex whose facets are the
+$(n-k)$-subsets $\sigma\subseteq V$ such that $G[V\setminus\sigma]$ is
+disconnected \cite{BayerEtAl2024}.  Cut complexes were introduced in
+connection with commutative algebra, as Alexander duals of certain squarefree
+monomial ideals, and their topology has since been studied for many graph
+families; see \cite{BayerEtAl2024,ChauhanEtAl2025} and the references there.
+The squared cycle $C_n^2$ is the graph on $\mathbb Z_n$ in which vertices at
+cyclic distance $1$ or $2$ are adjacent.
+
+Bayer et al.\ proved that $\Delta_k(C_n)$ is shellable for $k\ge3$,
+$n\ge k+1$ \cite[Proposition 7.11]{BayerEtAl2024}, that $\Delta_2(C_n)$ and
+$\Delta_2(C_n^2)$ are not shellable
+\cite[Theorem 4.15 and Proposition 4.19]{BayerEtAl2024total}, and
+conjectured the following \cite[Conjecture 7.25]{BayerEtAl2024}.
+
+\begin{quote}
+For $k\ge3$, the cut complex $\Delta_k(C_n^2)$ is shellable for $n\ge k+6$.
+For $k=3$ and $n\ge9$ its Betti numbers are $\binom{n-4}{2}-9$.
+\end{quote}
+
+Chauhan, Shukla and Vinayak proved the conjecture for $k=3$
+\cite{ChauhanEtAl2025}, and Chauhan and Shukla subsequently treated
+$3$-cut complexes of powers of cycle graphs \cite{ChauhanShukla2026}.
+Related work treats total cut complexes of squared cycles
+\cite{ShenEtAl2025} and Betti numbers of cut complexes of squared paths
+\cite{ZhangYang2026}; the squared path complex $\Delta_k(P_n^2)$ is shellable
+for $n\ge k+3$ by \cite[Theorem 4.4]{BayerEtAl2024II}.  To the best of our
+knowledge within the channels we have searched, the case $k\ge4$ for squared
+cycles has remained open.
+
+\subsection{Contribution}
+We prove the case $k=4$ in the full conjectured range.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge10$, the $4$-cut complex $\D$ is shellable.  Hence $\D$ is
+homotopy equivalent to a wedge of spheres of dimension $n-5$.
+\end{theorem}
+
+The proof is explicit.  Following the strategy of \cite{ChauhanEtAl2025} we
+order vertices by $m,m-1,m+1,m-2,m+2,\dots$ where $m=\lceil n/2\rceil$
+(Section~2 makes this order precise), group facets by the earliest vertex of
+the complement, and delay eight exceptional types.  For $n\ge11$ this
+candidate order is a shelling: the shelling criterion reduces, by a case
+analysis that is uniform in $n$, to three finite offset statements
+(Lemmas~W, L, S in Sections~5--6).  Each is proved by an analytic reduction
+to a bounded offset window followed by exact enumeration over the window;
+the enumeration is organised by zones (Section~4) so that finitely many
+representatives cover every $n\ge41$, and the rules are independently
+re-verified by instantiation at concrete values of $n$.  The range
+$11\le n\le40$ is checked directly.  The candidate order itself fails at
+$n=10$ (four facets violate the criterion), so that case is given by the
+explicit shelling of Appendix~A instead.  All computation is exact integer
+arithmetic; Section~7 describes the verification and its scope, and the
+enumeration tables and scripts are supplied as supplementary material
+(\path{Shellability_of_the_4-cut_complex_of_squared_cycle_graphs-supplement.zip}).
+
+We do not address $k\ge5$: the exchange lemma and the finite list of
+exceptional types below are specific to $k=4$, and the analogous one-step
+exchange statement already fails for $k=5$ and $k=6$ (Remark~\ref{rem:k5}).
+We also do not prove a closed formula for the number of homology facets;
+the value $\binom{n-1}{3}-7n$, which is the case $k=4$ of
+\cite[Conjecture 4.3]{ChauhanEtAl2025} (stated there for $n\ge2k+3$), was
+verified computationally for $11\le n\le42$ but is not part of
+Theorem~\ref{thm:main}.
+
+\section{Complements, gaps, and the candidate order}
+Identify a facet of $\D$ with its complement $T$, a $4$-subset of
+$\mathbb Z_n$.  The induced subgraph $C_n^2[T]$ is disconnected if and only if
+at least two of the four cyclic gaps of $T$ (the cyclic distances between
+consecutive elements) are at least $3$; we call such gaps \emph{large} and
+call $T$ a \emph{facet complement}, or simply a facet.  Write $c(T)$ for the
+number of large gaps.
+
+An ordering $T_1,\dots,T_N$ of the facet complements is a shelling if and
+only if for every $i>1$ and every $j<i$ there is $v\in T_j\setminus T_i$
+such that $(T_i\setminus\{x\})\cup\{v\}$ is a facet complement occurring
+earlier, for some $x\in T_i$.  Indeed, writing $\sigma_i=V\setminus T_i$
+for the facets of $\D$ itself, the standard criterion
+\cite[Chapter III, Section 2]{Stanley1996} asks that for each $j<i$ some
+earlier $\sigma_\ell$ satisfy
+$\sigma_j\cap\sigma_i\subseteq\sigma_\ell\cap\sigma_i$ with
+$|\sigma_\ell\cap\sigma_i|=|\sigma_i|-1$; putting
+$\sigma_\ell\cap\sigma_i=\sigma_i\setminus\{v\}$ translates this into the
+statement above, with $v\in T_j\setminus T_i$.  Accordingly, for a facet
+$T$ and a candidate order we write
+$V_T$ for the set of vertices $v\notin T$ for which some exchange neighbour
+$(T\setminus\{x\})\cup\{v\}$ precedes $T$, and $W_T$ for the remaining
+vertices outside $T$.  Since $V_T\cap T=\varnothing$, it suffices to show
+that every earlier facet $B\ne T$ satisfies $B\cap V_T\ne\varnothing$
+(this also gives $V_T\ne\varnothing$ whenever an earlier facet exists).
+
+Vertices are represented by $0,1,\dots,n-1$.  Fix $m=\lceil n/2\rceil$ and
+the vertex order $\mathcal O$ listing
+$m,m-1,m+1,m-2,m+2,\dots$ until the vertices are exhausted; explicitly the
+rank function $r$ of $\mathcal O$ is
+\[
+r(m)=0,\qquad r(m+d)=2d\ \ (1\le d\le n-1-m),\qquad
+r(m-d)=2d-1\ \ (1\le d\le m-1),
+\]
+together with $r(0)=n-1$ when $n$ is odd (so for odd $n$ the last vertex
+in $\mathcal O$ is $0$, and for even $n$ the formula $r(m-d)=2d-1$ also
+applies at $d=m$, giving $r(0)=n-1$).  Thus $r$ is a bijection onto
+$\{0,\dots,n-1\}$, and cyclically adjacent vertices have ranks differing
+by at most $2$, as is immediate from the formula including the wrap-around
+pair $\{n-1,0\}$.  Let $\alpha(T)$ be the element of $T$ of smallest rank
+(unique, since $r$ is injective) and $\mathrm{rest}(T)$ the remaining three
+elements in increasing natural order.
+
+\begin{definition}[Exceptional types]\label{def:exc}
+A facet $T$ is \emph{tight} if its sorted gaps are $(1,1,3,\ge5)$.  Relative
+to $\alpha=\alpha(T)$, $T$ is of type
+\[
+\begin{array}{c|c}
+\text{type} & T-\alpha\\ \hline
+A&\{-4,-1,0,2\}\\
+B&\{-4,0,1,2\}\\
+C&\{-2,0,3,4\}\\
+D&\{-2,-1,0,3\}\\
+E&\{-5,-2,-1,0\}\\
+F&\{0,2,5,6\}\\
+G&\{0,4,5,6\}
+\end{array}
+\]
+(offsets modulo $n$).  Types $D$ and $E$ are automatically tight.  A facet of
+any of the eight types is \emph{exceptional}; otherwise it is \emph{ordinary}.
+\end{definition}
+
+Define delays $s(T)\in\{0,2\}$ and $t(T)\in\{0,1\}$ by $s(T)=2$ if $T$ has
+type $D$, $E$ or $F$ and $s(T)=0$ otherwise; $t(T)=1$ if $T$ is tight or of
+type $A$, $B$, $C$ or $G$ and $t(T)=0$ otherwise; if several types apply take
+the maximum in each coordinate.  The \emph{candidate order} sorts facets by
+the key
+\[
+\mathrm{key}(T)=(G(T),\,t(T),\,\mathrm{rest}(T)),\qquad
+G(T)=r(\alpha(T))+s(T),
+\]
+with ties broken lexicographically by $T$ in increasing natural order.  In
+what follows $V_T$ is defined using strict key inequality; this only shrinks
+$V_T$ compared with the true candidate order (an exchange neighbour with
+equal key but lexicographically smaller $T$ is not counted), so hitting
+statements proved for it imply the shelling criterion.  Ordinary facets
+have $s(T)=t(T)=0$, and conversely $s(T)=t(T)=0$ implies $T$ is ordinary,
+since tight facets and types $A,B,C,G$ have $t=1$ and types $D,E,F$ have
+$s=2$.
+
+\section{Two elementary lemmas}
+\begin{lemma}[Deletion lemma]\label{lem:del}
+Let $U$ be a $5$-subset of $\mathbb Z_n$ with $\ell$ large gaps.
+If $\ell\ge3$, every $4$-subset obtained by deleting one point is a facet.
+If $\ell=2$, deletion fails to give a facet only for the common endpoint of
+two adjacent large gaps (and for no point if the large gaps are opposite).
+If $\ell=1$, deletion gives a facet only for points not adjacent to the large
+gap whose two neighbouring small gaps sum to at least $3$; in this case the
+five points lie in an arc of length at most $8$.  If $\ell=0$, no deletion is
+a facet.
+\end{lemma}
+\begin{proof}
+Deleting a point merges its two adjacent gaps; count large gaps before and
+after in each case.  For $\ell=1$ the other four gaps are at most $2$ each, so
+the points outside the large gap span an arc of length at most $8$.
+\end{proof}
+
+Call $v\notin T$ a \emph{bad position} for a facet $T$ if $v$ lies inside a
+large gap of $T$ and splits it into two gaps of size at most $2$; this
+requires the gap to have size $3$ or $4$.
+
+\begin{lemma}[Exchange lemma]\label{lem:exch}
+Let $T$ be a facet and $v\notin T$.  Then $(T\setminus\{x\})\cup\{v\}$ is a
+facet for some $x\in T$, unless $(T,v)$ is a \emph{tight-cluster bad pair}:
+$T=\{p,p+1,p+2,p+5\}$, $v=p+3$, or its mirror
+$T=\{p,p+3,p+4,p+5\}$, $v=p+2$ (modulo $n$).
+\end{lemma}
+\begin{proof}
+If $v$ is not a bad position, or if $c(T)\ge3$, then $U=T\cup\{v\}$ has at
+least two large gaps: inserting $v$ into a gap of $T$ either preserves all
+large gaps of $T$, or splits a large gap leaving a subgap of size at least
+$3$ (the non-bad case) while the other large gap survives, or destroys one
+large gap while at least two others survive (the case $c(T)\ge3$).  By
+Lemma~\ref{lem:del} at most one deletion from $U$ fails to be a facet, so
+some deletion other than $v$ is a facet, giving the required exchange
+neighbour.  It remains that $c(T)=2$ and $v$ is bad, splitting a gap
+$g\in\{3,4\}$ as $g_1+g_2=g$, $g_i\le2$, so $U$ has exactly one large gap.
+By Lemma~\ref{lem:del} a deletion $U\setminus\{x\}$, $x\in T$, is a facet
+exactly when $x$ is not adjacent to the surviving large gap and the two
+gaps adjacent to $x$ in $U$ sum to at least $3$.
+
+If the two large gaps of $T$ are opposite, one of $g_1,g_2$ equals $2$
+(since $g\ge3$ and $g_i\le2$), and deleting the endpoint of $g$ adjacent
+to that subgap works: that endpoint is not adjacent to the other large
+gap, and its two adjacent gaps in $U$ are $2$ and a small gap of $T$, of
+size at least $1$.  If the two large gaps are adjacent, write the gaps of
+$T$ cyclically as $g,G,s_1,s_2$ with $G$ large and $s_1,s_2\in\{1,2\}$.
+The points of $T$ not adjacent to $G$ are the endpoint of $g$ opposite $G$
+and the common endpoint of $s_1,s_2$; failure of both deletions forces
+$g_1=1$ for the part of $g$ adjacent to $s_2$, and $s_1=s_2=1$, whence
+$g=3$ with parts $1,2$.  Thus $T$ is a tight cluster
+$\{p,p+1,p+2,p+5\}$ with $v=p+3$, or its mirror
+$\{p,p+3,p+4,p+5\}$ with $v=p+2$, according to which side $G$ lies.
+\end{proof}
+
+In a bad pair $v$ is cyclically adjacent to a point of $T$, so
+$r(v)\ge r(\alpha(T))-2$.  We also use that replacing $x$ in a sorted triple by
+$w$ outside it lowers the triple lexicographically if and only if $w<x$ in
+natural order, since the two triples agree below $w$.
+
+\section{Reduction to three finite checks}
+\begin{proposition}\label{prop:red}
+Let $n\ge41$.  Suppose the following hold.
+\begin{itemize}
+\item[(W)] If $T$ is exceptional, $W_T$ is as in Table~\ref{tab:W}, in
+particular $|W_T|\le2$, and no facet $B\ne T$ with
+$\mathrm{key}(B)\le\mathrm{key}(T)$ satisfies $B\subseteq T\cup W_T$.
+\item[(L)] If $r(v)<r(\alpha(T))$ and $v\notin V_T$, then $T$ is tight.
+\item[(S)] If $T,B$ are ordinary with $\alpha(B)=\alpha(T)$ and
+$\mathrm{rest}(B)$ lexicographically smaller than $\mathrm{rest}(T)$, then
+$(B\setminus T)\cap V_T\ne\varnothing$.
+\end{itemize}
+Then the candidate order is a shelling.
+\end{proposition}
+\begin{proof}
+It suffices to treat every facet $B\ne T$ with
+$\mathrm{key}(B)\le\mathrm{key}(T)$, since every earlier facet in the
+candidate order satisfies this.  If $T$ is exceptional and
+$B\cap V_T=\varnothing$, then $B\setminus T\subseteq W_T$, contradicting
+(W).  If $T$ is ordinary and $B$ contains a vertex $v$ with
+$r(v)<r(\alpha(T))$, then $v\notin T$ (as $\alpha(T)$ has smallest rank in
+$T$) and (L) gives $v\in V_T$ since $T$ is not tight.  Otherwise every
+vertex of $B$ has rank at least $r(\alpha(T))$.  Since $T$ is ordinary,
+$G(T)=r(\alpha(T))$ and $t(T)=0$; since $\alpha(B)\in B$ has rank at least
+$r(\alpha(T))$ and $s(B)\ge0$, we have $G(B)\ge G(T)$, and
+$\mathrm{key}(B)\le\mathrm{key}(T)$ then forces $G(B)=G(T)$,
+$r(\alpha(B))=r(\alpha(T))$, $s(B)=0$ and $t(B)=0$.  Hence
+$\alpha(B)=\alpha(T)$ by injectivity of $r$, $B$ is ordinary (as
+$s(B)=t(B)=0$), and $\mathrm{rest}(B)$ is lexicographically at most
+$\mathrm{rest}(T)$, with equality only for $B=T$.  Now (S) applies.
+\end{proof}
+
+There is no circularity in this reduction: Proposition~\ref{prop:red}
+assumes (W), (L) and (S) as hypotheses, and the proofs of
+Lemmas~\ref{lem:W}, \ref{lem:L} and \ref{lem:S} below establish those
+hypotheses directly from the definitions of $V_T$, $W_T$ and
+$\mathrm{key}$, without invoking Proposition~\ref{prop:red} or any
+shellability statement.  In particular the enumeration in
+Lemma~\ref{lem:W} computes $W_T$ from the exchange neighbours of $T$ and
+checks the displayed condition on $B$ directly; it does not assume that
+the candidate order is a shelling.
+
+The three statements are proved in Sections~5--6 by reduction to bounded
+offset windows.  The enumeration is organised by the position of an anchor
+$a$ (which is $\alpha(T)$ in (W) and (S), and $v$ in (L)) in one of five
+zones, which partition all positions for $n\ge41$ (so $m\ge21$):
+central $a=m+c$, $-9\le c\le8$; left-far $9\le a\le m-10$; right-far
+$m+9\le a\le n-10$; left-edge $a\le8$; right-edge $a\ge n-9$.  All
+configurations examined have offsets in $[-8,9]$ from the anchor, hence
+span at most $17$; for $n\ge41$ the wrap-around gap is at least $24$, hence
+large, so facet, tightness and exceptional-type tests depend only on the
+internal gaps and offsets.  It remains to see that rank and natural-order
+comparisons among offset points, and hence all key comparisons, are
+captured by finitely many representatives:
+\begin{itemize}
+\item Central: offset points are $m+c+d$ with $c+d\in[-17,17]$; their ranks
+depend only on $c+d$ and their natural order is the offset order.  One
+representative for each $c$ (either parity of $n$) suffices.
+\item Left-far: offset points lie in $[0,m-1]$, rank differences are $-2d$
+for offset $d$, and natural order is offset order.  One representative
+suffices; right-far is symmetric, with rank differences $+2d$ and offset
+points in $[m,n-1]$.
+\item Left-edge ($a\le8$) and right-edge ($a\ge n-9$): offset points may
+wrap around $0$.  Their ranks are $2m$ plus a constant depending only on
+the offset, the edge parameter ($a$, resp.\ $n-1-a$) and the parity of $n$
+(the special value $r(0)=n-1$ for odd $n$ is of this form), and their
+natural order is determined by the same data.  Representatives for both
+parities and every edge parameter suffice.
+\end{itemize}
+This gives $18+2+36=56$ representatives in all.  As an implementation
+cross-check, the classification of all $\binom{18}{4}=3060$ offset
+$4$-sets in $[-8,9]$ was recomputed at $76$ concrete instantiations
+(central and edge zones at both parities, two anchors in each far zone)
+by an independent route---graph search for disconnectedness and the
+explicit vertex order, rather than the gap criterion and rank formula:
+$76\times3060=232{,}560$ set comparisons, all in agreement.  The tables
+below are in the supplementary material
+(\texttt{tables/W\_table.csv}, \texttt{tables/L\_table.csv},
+\texttt{tables/S\_cores.csv}, \texttt{tables/S\_B\_table.csv}), together
+with the script that regenerates and checks them.
+
+\section{Exceptional facets: statement (W)}
+\begin{table}[h]\centering
+\begin{tabular}{c|c}
+type of $T$ & offsets of $W_T$ relative to $\alpha(T)$\\ \hline
+$A$ & $\{-2\}$\\
+$B$ & $\subseteq\{-2\}$\\
+$C$ & $\{2\}$\\
+tight and $D$ & $\{1\}$\\
+tight and $E$ & $\{-3\}$\\
+$F$ & $\varnothing$\\
+$G$ & $\subseteq\{2\}$\\
+pure tight & at most two offsets in $\{-2,-1,1,2,3,4\}$
+\end{tabular}
+\caption{The set $W_T$ for exceptional $T$, $n\ge41$.}
+\label{tab:W}
+\end{table}
+
+\begin{lemma}[W]\label{lem:W}
+Statement \textup{(W)} of Proposition~\ref{prop:red} holds for $n\ge41$.
+\end{lemma}
+\begin{proof}
+First, if $v\notin T$ and $v\notin V_T$ then the offset of $v$ from
+$\alpha(T)$ lies in $[-8,8]$.  Suppose $r(v)<r(\alpha(T))$.  Every exchange
+neighbour containing $v$ has $\alpha$-value $v$.  If $s(T)=2$, any facet
+exchange neighbour $T'$ has $G(T')\le r(v)+2<r(\alpha(T))+2=G(T)$, so
+$v\notin V_T$ forces a tight-cluster bad pair by Lemma~\ref{lem:exch}; among
+$s=2$ types only $D,E$ are tight ($F$ has sorted gaps $(1,2,3,\ge5)$), giving
+offsets $+1$ resp.\ $-3$.  If $s(T)=0$ and the rank difference is at least
+$3$, the same argument gives a bad pair, contradicting the rank Lipschitz
+bound.  Hence the rank difference is $1$ or $2$, and every facet exchange
+neighbour must have $s=2$, i.e.\ be of type $D$, $E$ or $F$, whose offsets
+from $v$ (their $\alpha$-value) lie in $[-5,6]$.  If there is no facet
+exchange neighbour, Lemma~\ref{lem:exch} makes $(T,v)$ a tight-cluster bad
+pair, so $T$ has span $5$ and $v$ is adjacent to it.  Otherwise, either
+some facet exchange neighbour keeps $\alpha(T)$, in which case
+$\alpha(T)$ is one of its points and has offset in $[-5,6]$ from $v$, or
+every exchange keeping $\alpha(T)$ is a non-facet.  In the latter case the
+three deletions from $U=T\cup\{v\}$ that keep $\alpha(T)$ are non-facets,
+and Lemma~\ref{lem:del} forces $\ell(U)=1$: for $\ell(U)\ge3$ every
+deletion is a facet, for $\ell(U)=2$ at most one deletion is not, and
+$\ell(U)=0$ is impossible since deleting $v$ from $U$ gives the facet $T$,
+which has two large gaps while all gaps of $U$ would be small.  Hence the
+five points of $U$ lie in an arc of length at most $8$, and the offset of
+$v$ from $\alpha(T)$ is in $[-8,8]$ in all cases.
+
+Suppose instead $r(v)>r(\alpha(T))$ and consider exchanges keeping
+$\alpha(T)$; any such neighbour $T'$ still has $\alpha(T')=\alpha(T)$,
+since the other points of $T$ have rank at least $r(\alpha(T))$ and
+$r(v)>r(\alpha(T))$.  If $T'$ is not exceptional then $s(T')=t(T')=0$ and
+$T'$ has strictly smaller key than $T$: if $s(T)=2$ then
+$G(T')=r(\alpha(T))<G(T)$, and if $s(T)=0$ then $t(T)=1$ (as $T$ is
+exceptional) while $G(T')=G(T)$ and $t(T')=0$.  This contradicts
+$v\notin V_T$.  So every such neighbour is exceptional.  If one exists, it
+contains $\alpha(T)$ and $v$ and has span at most $6$ (the fixed types
+have span at most $6$ and a tight cluster has span $5$), so $v$ has offset
+in $[-6,6]$ from $\alpha(T)$.  If none exists, the three deletions from
+$U=T\cup\{v\}$ keeping $\alpha(T)$ are non-facets and, as above,
+$\ell(U)=1$ and $U$ lies in an arc of length at most $8$.
+
+Exceptional $T$ has only $17$ possible offset sets from $\alpha(T)$ (the
+seven fixed types and $12$ tight offset sets, with overlaps removed: $D$
+and $E$ are tight).  The enumeration checks, for each of the $56$ zone
+representatives of Section~4 and each offset set with anchor $\alpha(T)$
+(those placements in which the anchor really is $\alpha(T)$), every
+$v$-offset in $[-8,8]$, determines $W_T$ exactly from the exchange
+neighbours, and checks every $4$-subset of $T\cup W_T$ for a facet
+$B\ne T$ with $\mathrm{key}(B)\le\mathrm{key}(T)$.  Over the resulting
+$208$ rows (supplementary \texttt{tables/W\_table.csv}) the outcome is
+exactly Table~\ref{tab:W}: $A$ always $\{-2\}$; $B$ empty or $\{-2\}$;
+$C$ always $\{2\}$; tight-$D$ always $\{1\}$; tight-$E$ always $\{-3\}$;
+$F$ always empty, so type $F$ facets are homology facets; $G$ empty or
+$\{2\}$; pure tight $W_T$ is one of
+$\{-1\},\{-2,-1\},\{-2,2\},\{-2\},\{1,2\},\{2,3\},\{2\},\{3,4\},\{3\}$.
+No row contains a forbidden $B$.
+\end{proof}
+
+\section{Low vertices and same-$\alpha$ pairs: statements (L) and (S)}
+\begin{lemma}[L]\label{lem:L}
+For $n\ge41$, if $v\notin T$, $r(v)<r(\alpha(T))$ and $v\notin V_T$, then $T$
+is tight and $(T,v)$ is one of five central configurations: $v=m-1$ with
+$T-m\in\{(-4,-3,-2,1),(-3,-2,1,2)\}$, or $v=m$ with
+$T-m\in\{(-2,-1,2,3),(-2,1,2,3),(-3,-2,-1,2)\}$.
+\end{lemma}
+\begin{proof}
+Exchange neighbours containing $v$ have $\alpha$-value $v$.  If $s(T)=2$, or
+$s(T)=0$ with rank difference at least $3$, then $v\notin V_T$ forces a
+tight-cluster bad pair as in Lemma~\ref{lem:W}.  Otherwise $s(T)=0$, the rank
+difference is $1$ or $2$, and every facet exchange neighbour has $s=2$, hence
+is of type $D$, $E$ or $F$ with offsets from $v$ in $[-5,6]$, or there is
+none (a bad pair, with $T$ at offset $(-3,-2,-1,2)$ or $(-2,1,2,3)$ from
+$v$).  In the former case the three retained points have offsets in
+$[-5,6]$ from $v$.  The deleted point $x$ also has offset in $[-8,9]$ from
+$v$: otherwise the cyclic distance from $x$ to $v$ is at least $9$ (offset
+at most $-9$ or at least $10$), while each retained point is at cyclic
+distance at most $6$ from $v$, so by the triangle inequality on the cycle
+$x$ is at cyclic distance at least $3$ from $v$ and from every retained
+point.  Deleting a retained point instead then gives an exchange neighbour
+containing $v$ and $x$ in which $x$ is isolated by gaps of size at least
+$3$ on both sides, hence a facet; its $\alpha$-value is $v$ (every point
+of $T$ has rank exceeding $r(v)$, since $r(\alpha(T))>r(v)$), and $x$ has
+offset outside $[-5,6]$ from $v$, so it is not of type $D$, $E$ or $F$ and
+has $s=0$ and $G=r(v)<r(\alpha(T))=G(T)$, putting $v\in V_T$---a
+contradiction.  Thus $T$ has all offsets from $v$ in $[-8,9]$ in this case, and in the
+bad-pair cases above the offsets lie in $[-3,3]$.  Enumerating, over the $56$ zone representatives with anchor $v$, all
+$4$-offset sets in $[-8,9]$ not containing $0$, and retaining facets with
+$r(\alpha(T))>r(v)$ and $v\notin V_T$, yields exactly the five listed
+configurations, all central; the far and edge zones contribute none
+(supplementary \texttt{tables/L\_table.csv}).  All five are tight.
+\end{proof}
+
+\begin{lemma}[S]\label{lem:S}
+Statement \textup{(S)} of Proposition~\ref{prop:red} holds for $n\ge41$.
+\end{lemma}
+\begin{proof}
+Let $v$ be the first entry where $\mathrm{rest}(B)$ and $\mathrm{rest}(T)$
+differ, in position $k\in\{0,1,2\}$; thus $v$ is naturally smaller than
+the $k$-th entry of $\mathrm{rest}(T)$ and the preceding entries agree.
+Note $r(v)>r(\alpha(T))$, since $v\in B$, $v\ne\alpha(B)=\alpha(T)$, and
+$\alpha(B)$ has smallest rank in $B$.  If $k=2$, $B$ itself is an ordinary
+exchange neighbour of $T$ with the same $\alpha$, $s$ and $t$ and smaller
+$\mathrm{rest}$, so $v\in V_T\cap(B\setminus T)$.  Assume $k\le1$, so at
+least two entries of $\mathrm{rest}(T)$ exceed $v$ naturally, and suppose
+$v\notin V_T$.  Let $U=T\cup\{v\}$; $\ell(U)\ne0$, since deleting $v$
+gives the facet $T$.  If $\ell(U)=1$, all points of $U$ lie in an arc of
+length at most $8$ by Lemma~\ref{lem:del}, so all offsets from $\alpha(T)$
+lie in $[-8,8]$.  Otherwise $\ell(U)\ge2$, at most one deletion from $U$
+is a non-facet, and since at least two entries of $\mathrm{rest}(T)$
+exceed $v$, some such entry $x$ gives a facet exchange neighbour
+$T'=(T\setminus\{x\})\cup\{v\}$ keeping $\alpha(T)$, so
+$\alpha(T')=\alpha(T)$.  If $T'$ were ordinary it would have smaller key
+than $T$ (same $\alpha$, $s$, $t$, and $\mathrm{rest}$ obtained by
+replacing $x>v$ by $v$), so $T'$ is exceptional; hence the two retained
+rest points and $v$ have offsets in $[-5,6]$ from $\alpha(T)$ (fixed types
+have offsets in this range and a tight cluster has span $5$).
+
+We claim the deleted point $x$ also has offset in $[-8,8]$ from
+$\alpha(T)$.  Otherwise, writing $d_n$ for cyclic distance,
+$d_n(x,\alpha(T))\ge9$, while $v$ and the retained rest points are at
+cyclic distance at most $6$ from $\alpha(T)$; by the triangle inequality
+$x$ is at cyclic distance at least $3$ from $\alpha(T)$, from $v$ and from
+each retained point.  At least two entries of $\mathrm{rest}(T)$ exceed
+$v$ and one of them is $x$, so some retained rest point $y$ also exceeds
+$v$.  Deleting $y$ instead gives the exchange neighbour
+$\{\alpha(T),v,w,x\}$, where $w$ is the other retained rest point.  In
+this neighbour $x$ is isolated by gaps of size at least $3$ on both
+sides, so it is a facet; its $\alpha$-value is $\alpha(T)$; and it is
+ordinary, since $x$ has offset outside $[-5,6]$ from $\alpha(T)$ (ruling
+out the fixed types) and $d_n(x,\alpha(T))\ge9>5$ (ruling out tightness).
+Its key is smaller than that of $T$, as its $\mathrm{rest}$ is obtained
+from $\mathrm{rest}(T)$ by replacing $y>v$ by $v$.  Hence $v\in V_T$, a
+contradiction.  So in all cases $T$ has offsets in $[-8,8]$ from
+$\alpha(T)$ and $v$ has offset in $[-5,6]$ or lies in the same arc.
+
+It remains to examine ordinary facets $T$ with offsets in $[-8,8]$ from
+$\alpha(T)$, with $v$ of larger rank, $v\notin V_T$ and $k\le1$.  The
+enumeration over the $56$ zone representatives finds exactly $11$
+residual cores, all with $k=1$ and all in edge zones
+(supplementary \texttt{tables/S\_cores.csv}): left-edge parameter $4$ or
+$5$, $T$-offsets $(-6,-5,-4,0)$ or $(-6,-4,-1,0)$, $v$-offset $-2$,
+common prefix offset $-4$ (six cores, including both parities);
+right-edge parameter $2$ or $3$, $T$-offsets $(0,1,4,6)$ or $(0,3,4,6)$,
+$v$-offset $5$, common prefix offset $4$ (five cores).  In particular
+there is no $k=0$ core.  Write the third entry of $\mathrm{rest}(B)$ as
+$e$, naturally larger than $v$.  If $e$ has offset in $[-8,8]$ from
+$\alpha(T)$, enumerating all legal $B$ over the $11$ cores ($16$ in total,
+supplementary \texttt{tables/S\_B\_table.csv}) shows
+$(B\setminus T)\cap V_T\ne\varnothing$ in each case; in fact $e$ itself
+is a witness in every case.
+
+Suppose $e$ has offset outside $[-8,8]$, so $d_n(e,\alpha(T))\ge9$ and in
+particular $e\notin T$.  If moreover $e<\max\mathrm{rest}(T)$ naturally,
+delete $\max\mathrm{rest}(T)$ from $T$ and insert $e$.  The retained
+points $\alpha(T)$, the common prefix point and the second entry of
+$\mathrm{rest}(T)$ have offsets of absolute value at most $6$ from
+$\alpha(T)$ in every core, so by the triangle inequality $e$ is at cyclic
+distance at least $3$ from each of them; hence the resulting neighbour,
+in which $e$ is isolated by gaps of size at least $3$ on both sides, is a
+facet.  It is ordinary by the same distance condition as above
+($d_n(e,\alpha(T))\ge9$ rules out both the fixed types, whose offsets lie
+in $[-5,6]$, and tightness, of span $5$), its $\alpha$-value is
+$\alpha(T)$ (as $e\in B$ and $\alpha(B)=\alpha(T)$), and its
+$\mathrm{rest}$ is lexicographically smaller than $\mathrm{rest}(T)$:
+the two agree in the first entry, and at the first subsequent position
+where they differ the neighbour has $\min(e,\text{second entry})$ in place
+of the second entry, or $e$ in place of $\max\mathrm{rest}(T)$ with
+$e<\max\mathrm{rest}(T)$.  Thus $e\in V_T\cap(B\setminus T)$.  Finally
+$e>\max\mathrm{rest}(T)$ is impossible: in every core
+$\max\mathrm{rest}(T)\ge n-3$ (a wrap-around point $n-2$ or $n-1$ on the
+left, and $n-3$ on the right), so $e\ge n-2$, whose offset from
+$\alpha(T)$ lies in $[-6,2]$ in the cores, contradicting the assumption
+that $e$ has offset outside $[-8,8]$.  Hence every $B$ has a witness in
+$V_T$.
+\end{proof}
+
+\section{Small $n$ and computational verification}
+For $11\le n\le40$ the candidate order was verified directly: for every
+facet $T$ the set $V_T$ of vertices occurring in earlier exchange
+neighbours was computed and checked to meet every earlier facet, in exact
+integer arithmetic, with zero failing facets in all $30$ cases (at $n=40$
+there are $91{,}070$ facets, of which $8{,}859$ are homology facets).  An
+independent implementation rechecked $n=11,\dots,18$ by brute force over
+all earlier facets, using graph search for disconnectedness and the
+explicit vertex order rather than the gap criterion and rank formula,
+again with zero failures.  For $n=10$ there are $130$ facets and the
+candidate order does \emph{not} work: exactly four facet complements,
+$\{0,4,6,9\}$, $\{2,4,6,9\}$, $\{2,4,7,9\}$ and $\{1,2,3,8\}$, violate
+the criterion.  Appendix~A therefore lists an explicit shelling for
+$n=10$ (facet complements in shelling order), which was checked directly
+against the criterion; it has $16$ spanning facets.  Negative controls
+confirm the verifier detects failure: removing the type $F$ delay at
+$n=20$ produces $5$ failing facets, and removing the tight delay at
+$n=16$ produces $12$ (Section~8).
+
+The finite tables of Sections~5--6 (statements (W), (L), (S)), the
+small-$n$ and ablation tables, the $n=10$ shelling, and the script
+\texttt{verify\_shellability\_4cut.py} that regenerates and checks all of
+them are supplied as supplementary material
+(\path{Shellability_of_the_4-cut_complex_of_squared_cycle_graphs-supplement.zip}).
+The script also performs the $232{,}560$-set instantiation cross-check of
+Section~4.  No floating point arithmetic is used anywhere.  The
+computation verifies exactly the finite statements stated; the reduction
+of Theorem~\ref{thm:main} to those statements is the analytic content of
+Sections~3--6.
+
+This completes the proof of Theorem~\ref{thm:main}: $n=10$ by the
+explicit shelling of Appendix~A, $11\le n\le40$ directly, and $n\ge41$ by
+Proposition~\ref{prop:red} with Lemmas~\ref{lem:W}, \ref{lem:L} and
+\ref{lem:S}. \qed
+
+\section{The order in practice}
+The delays in Definition~\ref{def:exc} are not cosmetic.  Without any delay,
+the basic grouping by $\alpha(T)$ already fails at $13$ to $36$ facets for
+each $11\le n\le22$, and every failing facet is a cluster, with sorted
+gaps $(1,1,3,\ge5)$, $(1,2,3,\ge4)$ or $(1,1,4,\ge4)$.  The eight exceptional
+types were isolated from exactly these failures and their exchange
+neighbourhoods.  Ablation confirms each delay is used: cancelling the type
+$F$ delay creates failing facets ($5$ at $n=20$, growing to $10$ at $n=30$),
+cancelling the tight delay creates $12$ at $n=16$ and $18$ to $26$ for
+$23\le n\le30$, and cancelling any of the central types $A$, $B$, $C$, $D$
+creates one or two failures at every $n$ tested, although those types occur
+only twice for each $n$ (their offset patterns contain points on both sides
+of $\alpha(T)$, forcing $\alpha(T)\in\{m-1,m\}$ or $\{m,m+1\}$).  Types $E$,
+$F$, $G$ and tight occur linearly often in $n$ ($13$, $13$, $14$ and $3n$
+instances respectively at $n=30$), but with fixed offset patterns, which is
+what makes the finite checks of Sections~5--6 possible.
+
+For scale, the number of facets grows quartically: $130$ at $n=10$, $242$ at
+$n=11$, $399$ at $n=12$, $1{,}692$ at $n=16$ and $91{,}070$ at $n=40$, out of
+$\binom{40}{4}=91{,}390$ four-subsets in the last case.  Direct verification
+is therefore only a small-$n$ device; the content of the proof for large $n$
+is that all obstructions to the shelling criterion are confined to bounded
+offset windows around $\alpha(T)$ or around a low vertex $v$, independently of
+$n$.  The mechanism is visible in the proofs: a vertex far from $T$ can
+always be exchanged in, because large gaps survive deletion
+(Lemma~\ref{lem:del}), and a facet far from $\alpha(T)$ is ordinary and
+handled by the lexicographic argument in Lemma~\ref{lem:S}.  Only the
+finitely many configurations in which every exchange neighbour is exceptional
+--- hence of bounded span --- can block the criterion, and those are exactly
+what the tables enumerate.
+
+It is worth recording why the same strategy is not expected to settle
+$k\ge5$ without new ideas.  For general $k$ the exceptional configurations
+are no longer finite types with fixed offsets: the gap patterns of a
+$k$-subset with at least two large gaps include arbitrarily long runs of
+small gaps, and the exchange obstruction of Remark~\ref{rem:k5} shows that
+even the first step of the present argument, exchanging in a vertex of a
+blocking facet, can fail.  A proof for general $k$ will likely need either a different
+order, in which the exceptional set is again finite, or a genuinely
+different method such as discrete Morse theory.
+
+\section{Remarks}
+\begin{remark}\label{rem:k5}
+The argument does not extend to $k\ge5$.  Already the exchange lemma
+(Lemma~\ref{lem:exch}) fails in the strong form used above: there are
+facet complements $T,B$ and a vertex $v\in B\setminus T$ such that
+\emph{no} single exchange $(T\setminus\{x\})\cup\{v\}$, for any $x\in T$,
+is a facet complement, so $v$ can never belong to $V_T$ however the order
+is chosen.  For $k=5$, $n=11$, take $T=\{0,1,2,3,6\}$,
+$B=\{0,1,2,4,7\}$ and $v=4$: $T$ has gaps $1,1,1,3,5$ and $B$ has gaps
+$1,1,2,3,4$, so both are facet complements, but the five exchanges
+inserting $4$ into $T$ have gap multisets
+$\{1,1,1,2,6\}$, $\{1,1,2,2,5\}$ (three times) and $\{1,1,1,1,7\}$,
+each with only one large gap.  For $k=6$, $n=12$, take
+$T=\{0,1,2,3,4,7\}$, $B=\{0,1,2,3,5,8\}$ and $v=5$; the same check shows
+no exchange inserting $5$ into $T$ is a facet complement.  (The weaker
+statement that no exchange \emph{towards} $B$, replacing a point of
+$T\setminus B$ by a point of $B\setminus T$, stays a facet would not
+suffice here, since the shelling criterion allows deleting a point of
+$T\cap B$.)  Whether $\Delta_k(C_n^2)$ is shellable for $k\ge5$,
+$n\ge k+6$, as conjectured in \cite{BayerEtAl2024}, remains open.
+\end{remark}
+
+\begin{remark}
+Type $F$ facets satisfy $W_T=\varnothing$ for $n\ge41$
+(Table~\ref{tab:W}) and are therefore homology facets of the candidate
+shelling.  The total number of homology facets equals
+$\binom{n-1}{3}-7n$ for all $11\le n\le42$ checked, matching the $k=4$
+case of \cite[Conjecture 4.3]{ChauhanEtAl2025}; at $n=10$ the explicit
+shelling of Appendix~A has $16$ spanning facets, while the formula would
+give $14$.  Proving the formula for all $n\ge11$ would require counting
+homology facets in the candidate order and is not attempted here.
+\end{remark}
+
+
+\appendix
+\section{Explicit shelling for $n=10$}
+The $130$ facet complements $T$ of $\Delta_4(C_{10}^2)$ are listed below
+in shelling order, each written as a string of its four vertices in
+increasing order (the facets of the complex are the complements
+$V\setminus T$).  The list was obtained by repeatedly appending the
+earliest facet in the candidate order of Section~2 that can be appended
+while preserving the shelling criterion with respect to the facets
+already chosen, and was then checked directly against the criterion of
+Section~2; it has $16$ spanning facets.  The same list, with the checking
+script, is in the supplementary material
+(\texttt{tables/n10\_shelling.txt}).
+\begin{center}\small
+\begin{tabular}{@{}llllllllll@{}}
+0156 & 0157 & 0158 & 0159 & 0256 & 0257 & 0258 & 0259 & 0356 & 0357 \\
+0358 & 0359 & 0456 & 0457 & 0458 & 0459 & 1257 & 1258 & 1259 & 1358 \\
+1458 & 1459 & 1568 & 1569 & 1578 & 1589 & 2358 & 2359 & 2458 & 2459 \\
+2568 & 2569 & 2578 & 2579 & 2589 & 3459 & 3569 & 0125 & 0145 & 0345 \\
+0567 & 0569 & 0589 & 1256 & 1456 & 1457 & 1567 & 2567 & 3589 & 4569 \\
+4589 & 0146 & 0147 & 0148 & 0247 & 0347 & 0348 & 0467 & 0478 & 0479 \\
+0489 & 0469 & 1247 & 1248 & 1347 & 1348 & 1467 & 1468 & 1469 & 1478 \\
+1479 & 1489 & 2348 & 2489 & 2469 & 2479 & 3469 & 3479 & 3489 & 0149 \\
+0346 & 0349 & 2349 & 2478 & 3478 & 4789 & 0126 & 0136 & 0236 & 0267 \\
+0269 & 0367 & 0368 & 0369 & 1267 & 1268 & 1269 & 1367 & 1368 & 1369 \\
+2368 & 2369 & 2679 & 2689 & 3679 & 3689 & 0167 & 0169 & 1236 & 1678 \\
+2367 & 2678 & 3458 & 3678 & 0137 & 0237 & 0378 & 0379 & 1237 & 1378 \\
+2378 & 2379 & 3789 & 0389 & 2347 & 2389 & 1238 & 0127 & 1278 & 2789 \\
+\end{tabular}
+\end{center}
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+During the preparation of this work the author used AI tools to improve the
+readability and language of the manuscript and to assist with exact
+enumeration scripts for the finite checks in Sections~5--7.  After using
+these tools, the author reviewed and edited the content as needed and takes
+full responsibility for the content of the publication.
+
+\begin{thebibliography}{9}
+\bibitem{BayerEtAl2024} M.~Bayer, M.~Denker, M.~Jeli\'c Milutinovi\'c,
+R.~Rowlands, S.~Sundaram and L.~Xue, Topology of cut complexes of graphs,
+\emph{SIAM J. Discrete Math.} 38(2) (2024), 1630--1675.
+doi:10.1137/23M1569034. arXiv:2304.13675.
+\bibitem{BayerEtAl2024total} M.~Bayer, M.~Denker, M.~Jeli\'c Milutinovi\'c,
+R.~Rowlands, S.~Sundaram and L.~Xue, Total cut complexes of graphs,
+\emph{Discrete Comput. Geom.} 73(2) (2025), 500--527.
+doi:10.1007/s00454-024-00630-4.
+\bibitem{BayerEtAl2024II} M.~Bayer, M.~Denker, M.~Jeli\'c Milutinovi\'c,
+S.~Sundaram and L.~Xue, Topology of cut complexes II,
+arXiv:2407.08158 (2024).
+\bibitem{ChauhanEtAl2025} P.~Chauhan, S.~Shukla and K.~Vinayak, Shellability
+of $3$-cut complexes of squared cycle graphs, arXiv:2406.01979 (2024, rev.\
+2025); accepted for publication in \emph{J. Homotopy Relat. Struct.}
+\bibitem{ChauhanShukla2026} P.~Chauhan and S.~Shukla, Shellability of
+$3$-cut complexes of powers of cycle graphs, arXiv:2603.23155 (2026).
+\bibitem{ShenEtAl2025} Y.~Shen, Z.~Song, F.~Yu, L.~W.~Zhou and J.~Zhuang,
+Homotopy type of total cut complexes of squared cycle graphs,
+arXiv:2510.22574 (2025).
+\bibitem{Stanley1996} R.~P. Stanley, \emph{Combinatorics and Commutative
+Algebra}, 2nd ed., Progress in Mathematics 41, Birkh\"auser, Boston, 1996.
+\bibitem{ZhangYang2026} Y.~Zhang and Y.~Yang, Betti numbers of cut complexes
+of squared paths and a recurrence conjecture, arXiv:2605.22808 (2026).
+\end{thebibliography}
+\end{document}
